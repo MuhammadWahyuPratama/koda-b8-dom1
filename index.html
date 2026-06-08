@@ -1,64 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Konversi Suhu</title>
-    <style>
-        *{
-            margin: 0px;
-            padding: 0px;
-            font-family: 'Times New Roman', Times, serif;
-        }
-        .container{
-            margin: auto;
-            border: 1px solid red;
-            justify-content: center;
-            border-radius: 28px;
-            width: 400px;
-            height: 200px;
-            background-color: aqua;
-            display: flex;
-            flex-direction: column;
-            /* justify-content: center; */
-            align-items: center;
-            gap:12px
-        }
-        .container input{
-            width: 90px;
-            height: 15px;
-        }
-        .container button{
-            width: 90px;
-            height: 20px;
-        }
+  </head>
+  <body>
+    <div class="container">
+      <h1>Program Konversi Suhu</h1>
+      <p>Masukkan Suhu dalam Celcius:</p>
 
-    </style>
-</head>
-<body>
-        <div class="container">
-                <h1>Program Konversi Suhu</h1>
-                <p>Masukkan Suhu dalam celcius:</p>
-                <input type="number" id="celcius">
-                <button id="btn">Submit</button>
-                <p class="hasil"></p>
-        </div>
+      <form id="form">
+        <input type="number" id="celcius" />
+        <button type="submit">Submit</button>
+      </form>
 
+      <p class="hasil-text"></p>
+    </div>
 
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Input Celcius</th>
+            <th>Convert Fahrenheit</th>
+          </tr>
+        </thead>
 
-        <script type="text/javascript">
-        const inputCelcius = document.getElementById("celcius")
-        const tombol = document.getElementById("btn")
-        const hasil = document.querySelector(".hasil")
+        <tbody id="history"></tbody>
+      </table>
+    </div>
 
-        function konversiSuhu(){
-            let c = Number(inputCelcius.value) 
-            let f = (c * 9 / 5) + 32
-            hasil.textContent =`hasil Farenheit : ${f} °F` 
-        }
-
-        tombol.addEventListener("click", konversiSuhu)
-
-    </script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
