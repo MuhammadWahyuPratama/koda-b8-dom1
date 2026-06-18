@@ -3,26 +3,57 @@ const inputCelcius = document.getElementById("celcius");
 const hasilText = document.querySelector(".hasil-text");
 const history = document.getElementById("history");
 
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
+form.addEventListener("submit", handleSubmit);
 
-  let c = Number(inputCelcius.value);
+function handleSubmit(event) {
+  event.preventDefault();
 
-  if (inputCelcius.value === "") {
-    alert("Masukkan suhu terlebih dahulu!");
+  const value = inputCelcius.value.trim();
+
+  if (!validateInput(value)) {
     return;
   }
 
-  let f = (c * 9) / 5 + 32;
+  const celcius = Number(value);
+  const fahrenheit = convertToFahrenheit(celcius);
 
-  hasilText.textContent = `Hasil Fahrenheit : ${f} °F`;
+  renderResult(celcius, fahrenheit);
+  renderHistory(celcius, fahrenheit);
 
-  history.innerHTML += `
-    <tr>
-      <td>${c} °C</td>
-      <td>${f} °F</td>
-    </tr>
-  `;
+  form.reset();
+}
 
-  inputCelcius.value = "";
-});
+function validateInput(value) {
+  if (!value) {
+    alert("Masukkan suhu terlebih dahulu!");
+    return false;
+  }
+
+  if (Number.isNaN(Number(value))) {
+    alert("Input harus berupa angka!");
+    return false;
+  }
+
+  return true;
+}
+
+function convertToFahrenheit(celcius) {
+  return ((celcius * 9) / 5 + 32).toFixed(2);
+}
+
+function renderResult(celcius, fahrenheit) {
+  hasilText.textContent = `${celcius} °C = ${fahrenheit} °F`;
+}
+
+function renderHistory(celcius, fahrenheit) {
+  const row = document.createElement("tr");
+
+  const celciusData = document.createElement("td");
+  celciusData.textContent = `${celcius} °C`;
+
+  const fahrenheitData = document.createElement("td");
+  fahrenheitData.textContent = `${fahrenheit} °F`;
+
+  row.append(celciusData, fahrenheitData);
+  history.appendChild(row);
+}
